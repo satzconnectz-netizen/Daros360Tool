@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { GoogleAnalyticsPageTracker } from "@/components/google-analytics-page-tracker";
 import { SiteStructuredData } from "@/components/seo-structured-data";
 import { siteName, siteUrl } from "@/lib/seo";
+
+const googleAnalyticsId = "G-FJW83YS86M";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -73,6 +77,25 @@ export default function RootLayout({
         <Script id="daros-theme-initialization" strategy="beforeInteractive">
           {themeInitializationScript}
         </Script>
+        <Script
+          id="google-analytics-initialization"
+          strategy="beforeInteractive"
+        >
+          {`
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', '${googleAnalyticsId}', { send_page_view: false });
+          `}
+        </Script>
+        <Script
+          id="google-analytics"
+          src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
+          strategy="afterInteractive"
+        />
+        <Suspense fallback={null}>
+          <GoogleAnalyticsPageTracker />
+        </Suspense>
         <SiteStructuredData />
         <Header />
         <div className="flex-1">{children}</div>

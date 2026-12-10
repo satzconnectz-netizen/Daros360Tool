@@ -65,9 +65,12 @@ export default function PrivacyPage() {
           serving Daros 360 Tools may process technical connection information
           such as an IP address, browser details, requested URL, and request
           time to deliver and protect the site. Any provider-side logs and their
-          retention are governed by the hosting provider&apos;s practices. The
-          Daros 360 Tools application does not currently use an analytics
-          service or advertising tracker by default.
+          retention are governed by the hosting provider&apos;s practices.
+          Daros 360 Tools uses Google Analytics 4 to measure page views. It
+          receives page paths without query-string values, page titles, and
+          browser or device information. Tool inputs and uploaded files are not
+          included in analytics events. Google processes analytics information
+          under its own privacy policy.
         </p>
       </section>
 

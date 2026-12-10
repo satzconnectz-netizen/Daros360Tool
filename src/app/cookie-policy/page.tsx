@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Cookie Policy",
   description:
-    "Learn about Daros 360 Tools' use of browser storage for preferences and plans for future analytics or advertising technologies.",
+    "Learn how Daros 360 Tools uses browser storage and Google Analytics.",
   path: "/cookie-policy",
 });
 
@@ -20,7 +20,7 @@ export default function CookiePage() {
       />
       <h1 className="text-4xl font-bold">Cookie Policy</h1>
       <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-        Last updated: December 9, 2026
+        Last updated: December 10, 2026
       </p>
 
       <section className="mt-8">
@@ -37,12 +37,15 @@ export default function CookiePage() {
       <section className="mt-8">
         <h2 className="text-xl font-bold">Current third-party technologies</h2>
         <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">
-          Daros 360 Tools does not currently load analytics or advertising
-          scripts by default. The AdSense component is only rendered when a
-          placement is explicitly configured and its consent signal is granted.
-          If advertising is enabled, the ad provider may use cookies or similar
-          technologies under its own policies. External partner sites reached
-          through an affiliate link may also use their own cookies.
+          Daros 360 Tools uses Google Analytics 4 to measure page usage. Google
+          Analytics may use cookies or similar technologies and receive page
+          paths, page titles, and browser or device information. Page views send
+          the path without query-string values; tool inputs and files are not
+          included in analytics events. Google processes this information under
+          its own policies. The AdSense component remains disabled unless a
+          placement is configured and its consent signal is granted. External
+          partner sites reached through affiliate links may use their own
+          cookies.
         </p>
       </section>
 

@@ -35,18 +35,14 @@ export function Footer() {
             <Link
               className="hover:text-violet-700 dark:hover:text-violet-300"
               href="/tools/image"
+              prefetch
             >
-              Image tools
-            </Link>
-            <Link
-              className="hover:text-violet-700 dark:hover:text-violet-300"
-              href="/tools/pdf"
-            >
-              PDF tools
+              Image &amp; PDF
             </Link>
             <Link
               className="hover:text-violet-700 dark:hover:text-violet-300"
               href="/tools/text"
+              prefetch
             >
               Text tools
             </Link>
@@ -60,30 +56,35 @@ export function Footer() {
             <Link
               className="hover:text-violet-700 dark:hover:text-violet-300"
               href="/tools/developer"
+              prefetch
             >
               Developer tools
             </Link>
             <Link
               className="hover:text-violet-700 dark:hover:text-violet-300"
               href="/tools/calculators"
+              prefetch
             >
               Calculators
             </Link>
             <Link
               className="hover:text-violet-700 dark:hover:text-violet-300"
               href="/tools/productivity"
+              prefetch
             >
               Productivity
             </Link>
             <Link
               className="hover:text-violet-700 dark:hover:text-violet-300"
               href="/tools/designer"
+              prefetch
             >
               Designer tools
             </Link>
             <Link
               className="hover:text-violet-700 dark:hover:text-violet-300"
               href="/tools/ai"
+              prefetch
             >
               AI tools
             </Link>

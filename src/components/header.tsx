@@ -40,42 +40,49 @@ export function Header() {
           </Link>
           <Link
             href="/tools/image"
+            prefetch
             className="transition-colors hover:text-blue-600"
           >
             Image & PDF
           </Link>
           <Link
             href="/tools/text"
+            prefetch
             className="transition-colors hover:text-blue-600"
           >
             Text
           </Link>
           <Link
             href="/tools/developer"
+            prefetch
             className="transition-colors hover:text-blue-600"
           >
             Developer
           </Link>
           <Link
             href="/tools/designer"
+            prefetch
             className="transition-colors hover:text-blue-600"
           >
             Designer
           </Link>
           <Link
             href="/tools/ai"
+            prefetch
             className="transition-colors hover:text-blue-600"
           >
             AI Tools
           </Link>
           <Link
             href="/tools/calculators"
+            prefetch
             className="transition-colors hover:text-blue-600"
           >
             Calculators
           </Link>
           <Link
             href="/tools/productivity"
+            prefetch
             className="transition-colors hover:text-blue-600"
           >
             Productivity
@@ -174,6 +181,7 @@ export function Header() {
             <Link
               key={href}
               href={href}
+              prefetch={href.startsWith("/tools/")}
               onClick={() => setMobileOpen(false)}
               className="block rounded-lg px-3 py-3 text-sm font-medium text-slate-700 hover:bg-blue-50 dark:text-slate-200 dark:hover:bg-slate-900"
             >

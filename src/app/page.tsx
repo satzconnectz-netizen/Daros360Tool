@@ -411,6 +411,7 @@ export default function Home() {
               <Link
                 key={category.id}
                 href={`/tools/${category.slug}`}
+                prefetch
                 className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_16px_40px_-24px_rgba(42,35,90,0.3)] sm:p-6 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-900"
               >
                 <div className="flex items-start justify-between">
@@ -493,6 +494,7 @@ export default function Home() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch
                 className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-violet-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:hover:border-violet-900"
               >
                 <span className="grid size-10 place-items-center rounded-xl bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300">

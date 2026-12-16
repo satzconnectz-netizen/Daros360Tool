@@ -32,7 +32,7 @@ export function createPageMetadata({
     title,
     description,
     ...(keywords?.length ? { keywords } : {}),
-    ...(robots ? { robots } : {}),
+    robots: robots ?? { index: true, follow: true },
     alternates: { canonical: url },
     openGraph: {
       title,
@@ -43,7 +43,7 @@ export function createPageMetadata({
       images: [socialImage],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
       images: [socialImage.url],

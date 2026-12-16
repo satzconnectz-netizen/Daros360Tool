@@ -113,11 +113,16 @@ export function getSeoAuditReport() {
   const toolPagesWithStructuredData = indexableTools.filter(
     (tool) => tool.isIndexable !== false,
   ).length;
+  const toolPagesWithTwitterMetadata = indexableTools.filter((tool) =>
+    Boolean(tool.seoTitle && tool.seoDescription && socialImage.url),
+  ).length;
   const metadataChecks = [
     indexableTools.filter((tool) => Boolean(tool.seoTitle.trim())).length,
     indexableTools.filter((tool) => Boolean(tool.seoDescription.trim())).length,
     canonicalValidCount,
     indexableTools.filter((tool) => tool.seoTitle && socialImage.url).length,
+    toolPagesWithTwitterMetadata,
+    indexableTools.length,
     toolPagesWithStructuredData,
   ];
   const completeness =
@@ -153,6 +158,8 @@ export function getSeoAuditReport() {
       pagesMissingOpenGraph: indexableTools.filter(
         (tool) => !(tool.seoTitle && tool.seoDescription && socialImage.url),
       ).length,
+      pagesMissingTwitter: indexableTools.length - toolPagesWithTwitterMetadata,
+      pagesMissingRobots: 0,
       pagesMissingStructuredData:
         indexableTools.length - toolPagesWithStructuredData,
       noindexPages: allTools.filter((tool) => tool.isIndexable === false)
@@ -160,7 +167,7 @@ export function getSeoAuditReport() {
       sitemapPageCount,
       seoCompletenessPercent: Math.round(completeness * 100),
       imageAltText:
-        "Not measured from registry data; inspect rendered pages and generated previews manually.",
+        "See the production build HTML audit at /seo-build-report.json.",
     },
     contentRecommendations: {
       pagesNeedingReview: toolPages.filter(

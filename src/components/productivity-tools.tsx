@@ -91,7 +91,7 @@ export function ProductivityTool({ slug }: { slug: string }) {
   const [originalText, setOriginalText] = useState("");
   const [revisedText, setRevisedText] = useState("");
   const [markdown, setMarkdown] = useState(
-    "# A simple Markdown editor\n\nWrite on the left, preview on the right.\n\n- Edit instantly\n- Download as a Markdown file",
+    "## A simple Markdown editor\n\nWrite on the left, preview on the right.\n\n- Edit instantly\n- Download as a Markdown file",
   );
 
   useEffect(() => {

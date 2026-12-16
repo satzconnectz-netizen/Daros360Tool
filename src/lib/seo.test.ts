@@ -31,10 +31,11 @@ describe("SEO metadata and crawl configuration", () => {
       ],
     });
     expect(metadata.twitter).toMatchObject({
-      card: "summary",
+      card: "summary_large_image",
       title: "Image tools",
       images: ["/branding/daros-360-logo.png"],
     });
+    expect(metadata.robots).toMatchObject({ index: true, follow: true });
   });
 
   it("generates canonical metadata for every active category and tool", async () => {
@@ -71,6 +72,8 @@ describe("SEO metadata and crawl configuration", () => {
       ]);
       if (tool.isIndexable === false) {
         expect(metadata.robots).toMatchObject({ index: false, follow: true });
+      } else {
+        expect(metadata.robots).toMatchObject({ index: true, follow: true });
       }
     }
   });

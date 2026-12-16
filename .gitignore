@@ -5,6 +5,7 @@
 # next.js
 /.next/
 /out/
+/public/seo-build-report.json
 /.pnp
 .pnp.*
 .yarn/*

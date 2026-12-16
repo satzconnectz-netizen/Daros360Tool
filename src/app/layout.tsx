@@ -46,6 +46,7 @@ export const metadata: Metadata = {
   description:
     "Use free browser-based image, PDF, text, developer, designer, and local AI tools for everyday work. Process supported content on your device.",
   metadataBase: new URL(siteUrl),
+  robots: { index: true, follow: true },
   other: {
     "google-adsense-account": "ca-pub-4263739365396567",
   },
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     images: [socialImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "All Your Essential Tools in One Place",
     description:
       "Use free browser-based image, PDF, text, developer, designer, and local AI tools for everyday work. Process supported content on your device.",

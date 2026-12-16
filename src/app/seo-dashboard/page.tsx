@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SeoBuildReportPanel } from "@/components/seo-build-report";
 import { getSeoAuditReport } from "@/lib/seo-audit";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -24,10 +25,12 @@ export default function SeoDashboardPage() {
     ["Missing canonical URLs", checks.missingCanonicalUrls],
     ["Invalid canonical URLs", checks.invalidCanonicalUrls],
     ["Missing Open Graph sets", checks.pagesMissingOpenGraph],
+    ["Missing Twitter card sets", checks.pagesMissingTwitter],
+    ["Missing robots directives", checks.pagesMissingRobots],
     ["Missing tool structured data", checks.pagesMissingStructuredData],
     ["Intentional noindex pages", checks.noindexPages],
     ["Sitemap URL count", checks.sitemapPageCount],
-    ["Registry metadata completeness", `${checks.seoCompletenessPercent}%`],
+    ["Registry metadata coverage", `${checks.seoCompletenessPercent}%`],
   ];
 
   return (
@@ -56,11 +59,9 @@ export default function SeoDashboardPage() {
             <p className="mt-2 text-2xl font-bold">{value}</p>
           </div>
         ))}
-        <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 dark:border-amber-900 dark:bg-amber-950/40">
-          <p className="text-sm font-semibold">Image alt text</p>
-          <p className="mt-2 text-sm leading-6">{checks.imageAltText}</p>
-        </div>
       </section>
+
+      <SeoBuildReportPanel />
 
       <section className="mt-10 rounded-2xl border border-slate-200 p-5 dark:border-slate-800">
         <h2 className="text-xl font-bold">What these numbers mean</h2>
@@ -70,22 +71,34 @@ export default function SeoDashboardPage() {
             the shared metadata helpers and tool registry.
           </li>
           <li>
-            The completeness percentage is the coverage of five registry
-            metadata checks for indexable tool pages; it is not a quality score
-            or ranking prediction.
+            The coverage percentage is the coverage of seven registry metadata
+            checks for indexable tool pages; it is not a quality score or
+            ranking prediction.
           </li>
           <li>
-            Search performance and image alt text need external Search Console
-            data or rendered-page inspection; neither is guessed here.
+            The production HTML audit checks prerendered image alt attributes.
+            User-generated previews and client-only states are not present in
+            build output.
+          </li>
+          <li>
+            Search performance and indexing require Search Console data; this
+            dashboard does not invent or estimate them.
           </li>
         </ul>
         <p className="mt-4 text-sm">
-          The static build report is available at{" "}
+          The registry report is available at{" "}
           <a
             className="font-semibold text-violet-700 underline dark:text-violet-300"
             href="/seo-report.json"
           >
             /seo-report.json
+          </a>{" "}
+          and the generated HTML audit at{" "}
+          <a
+            className="font-semibold text-violet-700 underline dark:text-violet-300"
+            href="/seo-build-report.json"
+          >
+            /seo-build-report.json
           </a>
           . See the{" "}
           <Link

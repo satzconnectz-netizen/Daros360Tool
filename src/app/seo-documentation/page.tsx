@@ -60,7 +60,12 @@ export default function SeoDocumentationPage() {
           <a className="underline" href="/seo-report.json">
             /seo-report.json
           </a>
-          .
+          . The production build also validates prerendered HTML and creates{" "}
+          <a className="underline" href="/seo-build-report.json">
+            /seo-build-report.json
+          </a>
+          . Critical metadata, heading, alt-attribute, link, sitemap, robots, or
+          structured-data errors fail the build.
         </p>
       </section>
 
@@ -131,12 +136,12 @@ export default function SeoDocumentationPage() {
           <a className="underline" href="/seo-dashboard">
             SEO dashboard
           </a>{" "}
-          reports registry checks and editorial recommendations. Review the
-          rendered page for a single descriptive H1, useful instructions, a
-          meaningful FAQ, working related links, and descriptive alternative
-          text for informative images. The registry cannot determine whether
-          Google has indexed a page, whether copy is useful to visitors, or how
-          the page ranks.
+          reports registry checks and per-page prerendered HTML diagnostics.
+          Review useful instructions, a meaningful FAQ, working related links,
+          and descriptive alternative text for informative images. Build checks
+          cannot determine whether Google has indexed a page, whether copy is
+          useful to visitors, how the page renders at every viewport, or how it
+          ranks.
         </p>
       </section>
     </main>

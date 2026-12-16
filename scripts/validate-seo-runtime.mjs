@@ -71,18 +71,32 @@ async function requestStatus(baseUrl, route, expectedStatus) {
 }
 
 async function stopServer(child) {
-  if (child.exitCode !== null) return;
-  await new Promise((resolve) => {
-    const timer = setTimeout(resolve, 5_000);
-    child.once("exit", () => {
-      clearTimeout(timer);
-      resolve();
+  const hasExited = () => child.exitCode !== null || child.signalCode !== null;
+  const waitForExit = (timeoutMs) =>
+    new Promise((resolve) => {
+      if (hasExited()) {
+        resolve(true);
+        return;
+      }
+      const onExit = () => {
+        clearTimeout(timer);
+        resolve(true);
+      };
+      const timer = setTimeout(() => {
+        child.removeListener("exit", onExit);
+        resolve(false);
+      }, timeoutMs);
+      child.once("exit", onExit);
     });
-    child.kill();
-  });
-  if (child.exitCode === null) {
+
+  if (hasExited()) return;
+  child.kill();
+  if (await waitForExit(5_000)) return;
+  if (!hasExited()) {
     child.kill("SIGKILL");
-    await new Promise((resolve) => child.once("exit", resolve));
+    if (!(await waitForExit(5_000))) {
+      throw new Error("The local Next.js production server did not stop.");
+    }
   }
 }
 

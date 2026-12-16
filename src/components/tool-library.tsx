@@ -160,7 +160,6 @@ export function ToolLibrary({
             <Link
               key={option.id}
               href={option.href}
-              prefetch
               aria-current={filter === option.id ? "page" : undefined}
               onClick={() => {
                 if (

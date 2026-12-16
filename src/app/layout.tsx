@@ -48,6 +48,9 @@ export const metadata: Metadata = {
   description:
     "Discover free online tools to compress images, manage PDFs, format text, convert files and simplify everyday tasks.",
   metadataBase: new URL(siteUrl),
+  other: {
+    "google-adsense-account": "ca-pub-4263739365396567",
+  },
   openGraph: {
     title: "All Your Essential Tools in One Place",
     description:

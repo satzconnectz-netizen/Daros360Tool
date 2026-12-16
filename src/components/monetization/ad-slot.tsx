@@ -3,6 +3,8 @@
 import Script from "next/script";
 import { useRef, useState } from "react";
 
+const defaultPublisherId = "ca-pub-4263739365396567";
+
 declare global {
   interface Window {
     adsbygoogle?: Record<string, unknown>[];
@@ -18,7 +20,8 @@ type AdSlotProps = {
 
 export function AdSlot({
   consentGranted,
-  publisherId = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID,
+  publisherId = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID ??
+    defaultPublisherId,
   slotId = process.env.NEXT_PUBLIC_ADSENSE_SLOT_ID,
   format = "auto",
 }: AdSlotProps) {

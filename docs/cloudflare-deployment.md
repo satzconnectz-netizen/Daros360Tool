@@ -100,10 +100,12 @@ npm run cf:deploy
 Alternatively, connect the repository to Cloudflare Workers Builds and use the
 OpenNext build/deploy commands documented by Cloudflare for that build
 configuration. Add public `NEXT_PUBLIC_*` values as build variables; they are
-embedded at build time and must never contain secrets. AdSense IDs are not
-required for this application. If advertising is later enabled, configure its
-publisher and slot IDs as public build variables and connect
-`consentGranted` to an appropriate consent flow.
+embedded at build time and must never contain secrets. No ad placement is
+enabled by default. The AdSense publisher ID is configured in
+`src/components/monetization/ad-slot.tsx` and can be overridden with
+`NEXT_PUBLIC_ADSENSE_PUBLISHER_ID`. Set `NEXT_PUBLIC_ADSENSE_SLOT_ID` for each
+approved placement and connect `consentGranted` to an appropriate consent flow
+before mounting it.
 
 ## Production checklist
 

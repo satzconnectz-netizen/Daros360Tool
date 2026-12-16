@@ -13,6 +13,19 @@ describe("monetization components", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("uses the configured publisher on a consented AdSense slot", () => {
+    render(<AdSlot consentGranted slotId="1234567890" />);
+
+    expect(document.querySelector("ins.adsbygoogle")).toHaveAttribute(
+      "data-ad-client",
+      "ca-pub-4263739365396567",
+    );
+    expect(document.querySelector("ins.adsbygoogle")).toHaveAttribute(
+      "data-ad-slot",
+      "1234567890",
+    );
+  });
+
   it("marks affiliate links as sponsored and displays a disclosure", () => {
     render(
       <AffiliateLink href="https://partner.example/products/tool">

@@ -44,7 +44,7 @@ npm run build
 ## Monetization readiness
 
 - `AdSlot` is a responsive, labelled placement. It loads AdSense lazily only when a placement is mounted, publisher and slot IDs are configured, and the caller passes an explicit `consentGranted` signal.
-- Configure `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` and `NEXT_PUBLIC_ADSENSE_SLOT_ID` in the deployment environment; keep real IDs out of source control. No advertising placement is enabled by default.
+- The public AdSense publisher ID is configured in `src/components/monetization/ad-slot.tsx`. Configure `NEXT_PUBLIC_ADSENSE_SLOT_ID` in the deployment environment for each approved placement. No advertising placement is enabled by default; a mounted placement also requires an explicit consent signal.
 - `AffiliateLink` accepts an HTTPS URL, adds `sponsored`, `nofollow` and `noreferrer`, and displays an affiliate disclosure with the link.
 - Keep ad placements in the normal page flow. These components do not create sticky ads, popups, or interstitials.
 

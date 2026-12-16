@@ -98,6 +98,15 @@ const ProductivityTool = dynamic(
     ),
   { loading: () => <ToolLoading label="productivity" /> },
 );
+const DesignerTool = dynamic(
+  () =>
+    import("@/components/designer-tools").then((module) => module.DesignerTool),
+  { loading: () => <ToolLoading label="designer" /> },
+);
+const AiTool = dynamic(
+  () => import("@/components/ai-tools").then((module) => module.AiTool),
+  { loading: () => <ToolLoading label="local AI" /> },
+);
 
 async function copyText(value: string) {
   await navigator.clipboard.writeText(value);
@@ -687,9 +696,9 @@ const developerExamples: Record<string, string> = {
   "json-validator": '{"name":"Daros 360 Tools","active":true}',
   "base64-encoder": "Daros 360 Tools utilities",
   "base64-decoder": "VG9vbG9yYSB1dGlsaXRpZXM=",
-  "url-encoder": "https://daros360tools.ai/search?q=online tools",
+  "url-encoder": "https://daros360tools.com/search?q=online tools",
   "url-decoder":
-    "https%3A%2F%2Fdaros360tools.ai%2Fsearch%3Fq%3Donline%2520tools",
+    "https%3A%2F%2Fdaros360tools.com%2Fsearch%3Fq%3Donline%2520tools",
   "html-formatter":
     "<main><h1>Daros 360 Tools</h1><p>Useful <strong>browser tools</strong>.</p></main>",
   "xml-formatter":
@@ -1268,6 +1277,10 @@ function formatCount(value: number, unit: string) {
 }
 
 export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
+  if (tool.category === "designer")
+    return <DesignerTool key={tool.slug} slug={tool.slug} />;
+  if (tool.category === "ai")
+    return <AiTool key={tool.slug} slug={tool.slug} />;
   if (textTools.has(tool.slug))
     return <TextTool key={tool.slug} slug={tool.slug} />;
   if (tool.slug === "json-formatter") return <JsonViewer key={tool.slug} />;

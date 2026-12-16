@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteUrl = "https://daros360tools.ai";
+export const siteUrl = "https://daros360tools.com";
 export const siteName = "Daros 360 Tools";
 export const socialImage = {
   url: "/branding/daros-360-logo.png",
@@ -19,17 +19,20 @@ export function createPageMetadata({
   description,
   path,
   keywords,
+  robots,
 }: {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
+  robots?: Metadata["robots"];
 }): Metadata {
   const url = absoluteUrl(path);
   return {
     title,
     description,
     ...(keywords?.length ? { keywords } : {}),
+    ...(robots ? { robots } : {}),
     alternates: { canonical: url },
     openGraph: {
       title,

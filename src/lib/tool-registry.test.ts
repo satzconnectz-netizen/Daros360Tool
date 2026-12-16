@@ -10,9 +10,11 @@ import {
 } from "@/config/tools";
 
 describe("static tool registry", () => {
-  it("keeps every tool addressable by a unique id and slug", () => {
+  it("keeps every tool addressable by a unique id and category route", () => {
     expect(toolRegistry.size).toBe(tools.length);
-    expect(new Set(tools.map((tool) => tool.slug)).size).toBe(tools.length);
+    expect(
+      new Set(tools.map((tool) => `${tool.category}/${tool.slug}`)).size,
+    ).toBe(tools.length);
     expect(new Set(tools.map((tool) => tool.seoTitle)).size).toBe(tools.length);
     expect(new Set(tools.map((tool) => tool.seoDescription)).size).toBe(
       tools.length,
@@ -159,5 +161,27 @@ describe("static tool registry", () => {
         "word-character-counter",
       ].sort(),
     );
+  });
+
+  it("keeps legacy color and image cropper URLs distinct from designer tools", () => {
+    expect(getToolBySlug("color-picker", "productivity")?.id).toBe(
+      "color-picker",
+    );
+    expect(getToolBySlug("color-picker", "designer")?.id).toBe(
+      "designer-color-picker",
+    );
+    expect(getToolBySlug("image-cropper", "image")?.id).toBe("image-cropper");
+    expect(getToolBySlug("image-cropper", "designer")?.id).toBe(
+      "designer-image-cropper",
+    );
+  });
+
+  it("registers fifteen designer and fifteen AI tool pages", () => {
+    expect(getToolsByCategory("designer")).toHaveLength(15);
+    expect(getToolsByCategory("ai")).toHaveLength(15);
+    expect(getToolById("ai-image-generator")).toMatchObject({
+      isActive: true,
+      isIndexable: false,
+    });
   });
 });

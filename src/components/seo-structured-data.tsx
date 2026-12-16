@@ -113,6 +113,7 @@ export function CollectionStructuredData({
 }
 
 export function ToolStructuredData({ tool }: { tool: ToolDefinition }) {
+  if (tool.isIndexable === false) return null;
   const category = categories.find((item) => item.id === tool.category);
   return (
     <JsonLd

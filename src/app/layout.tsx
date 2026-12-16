@@ -5,11 +5,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { GoogleAnalyticsPageTracker } from "@/components/google-analytics-page-tracker";
+import { GoogleAnalyticsConsent } from "@/components/google-analytics-consent";
 import { SiteStructuredData } from "@/components/seo-structured-data";
 import { siteName, siteUrl, socialImage } from "@/lib/seo";
-
-const googleAnalyticsId = "G-FJW83YS86M";
 
 const geistSans = Geist({
   subsets: ["latin"],
@@ -46,15 +44,22 @@ export const metadata: Metadata = {
     template: "%s | Daros 360 Tools",
   },
   description:
-    "Discover free online tools to compress images, manage PDFs, format text, convert files and simplify everyday tasks.",
+    "Use free browser-based image, PDF, text, developer, designer, and local AI tools for everyday work. Process supported content on your device.",
   metadataBase: new URL(siteUrl),
   other: {
     "google-adsense-account": "ca-pub-4263739365396567",
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   openGraph: {
     title: "All Your Essential Tools in One Place",
     description:
-      "Discover free online tools to compress images, manage PDFs, format text, convert files and simplify everyday tasks.",
+      "Use free browser-based image, PDF, text, developer, designer, and local AI tools for everyday work. Process supported content on your device.",
     url: siteUrl,
     siteName,
     type: "website",
@@ -64,7 +69,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "All Your Essential Tools in One Place",
     description:
-      "Discover free online tools to compress images, manage PDFs, format text, convert files and simplify everyday tasks.",
+      "Use free browser-based image, PDF, text, developer, designer, and local AI tools for everyday work. Process supported content on your device.",
     images: [socialImage.url],
   },
 };
@@ -82,24 +87,8 @@ export default function RootLayout({
         <Script id="daros-theme-initialization" strategy="beforeInteractive">
           {themeInitializationScript}
         </Script>
-        <Script
-          id="google-analytics-initialization"
-          strategy="beforeInteractive"
-        >
-          {`
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = function () { window.dataLayer.push(arguments); };
-            window.gtag('js', new Date());
-            window.gtag('config', '${googleAnalyticsId}', { send_page_view: false });
-          `}
-        </Script>
-        <Script
-          id="google-analytics"
-          src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-          strategy="afterInteractive"
-        />
         <Suspense fallback={null}>
-          <GoogleAnalyticsPageTracker />
+          <GoogleAnalyticsConsent />
         </Suspense>
         <SiteStructuredData />
         <Header />

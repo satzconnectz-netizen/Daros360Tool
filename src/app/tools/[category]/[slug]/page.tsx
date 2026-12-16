@@ -31,6 +31,9 @@ export async function generateMetadata({
     description: tool.seoDescription,
     path: `/tools/${categoryDefinition.slug}/${tool.slug}`,
     keywords: tool.keywords,
+    ...(tool.isIndexable === false
+      ? { robots: { index: false, follow: true } }
+      : {}),
   });
 }
 export default async function ToolPage({

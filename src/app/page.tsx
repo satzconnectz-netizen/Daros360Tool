@@ -10,7 +10,7 @@ export const metadata = {
   ...createPageMetadata({
     title: "All Your Essential Tools in One Place",
     description:
-      "Discover free online tools to compress images, manage PDFs, format text, convert files and simplify everyday tasks.",
+      "Use free browser-based image, PDF, text, developer, designer, and local AI tools for everyday work. Process supported content on your device.",
     path: "/",
     keywords: [
       "free online tools",
@@ -59,6 +59,17 @@ const categoryVisuals = {
       "bg-violet-50 text-violet-700 dark:bg-violet-950/70 dark:text-violet-300",
     count: "Everyday helpers",
   },
+  designer: {
+    icon: "designer",
+    color:
+      "bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/70 dark:text-fuchsia-300",
+    count: "Creative utilities",
+  },
+  ai: {
+    icon: "ai",
+    color: "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/70 dark:text-cyan-300",
+    count: "Local AI models",
+  },
 } as const;
 
 function CategoryIcon({ name }: { name: string }) {
@@ -104,6 +115,21 @@ function CategoryIcon({ name }: { name: string }) {
       <>
         <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z" />
         <path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z" />
+      </>
+    ),
+    designer: (
+      <>
+        <path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z" />
+        <path d="m19 3 .6 1.4L21 5l-1.4.6L19 7l-.6-1.4L17 5l1.4-.6L19 3Z" />
+      </>
+    ),
+    ai: (
+      <>
+        <rect x="4" y="5" width="16" height="14" rx="3" />
+        <path
+          d="M8 11h.01M16 11h.01M9 15h6M2 9v6m20-6v6"
+          strokeLinecap="round"
+        />
       </>
     ),
   };
@@ -187,14 +213,15 @@ export default function Home() {
               Every Tool. One Destination.
             </div>
             <h1 className="mx-auto mt-6 max-w-2xl text-[2.7rem] leading-[1.08] font-bold tracking-[-0.055em] text-slate-950 sm:text-6xl lg:mx-0 dark:text-white">
-              All Your Essential Tools
+              All Your Essential Tools{" "}
               <span className="mt-1 block bg-gradient-to-r from-violet-700 via-indigo-600 to-blue-600 bg-clip-text text-transparent dark:from-violet-300 dark:via-indigo-300 dark:to-blue-300">
                 in One Place
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 lg:mx-0 dark:text-slate-300">
-              Discover free online tools to compress images, manage PDFs, format
-              text, convert files and simplify everyday tasks.
+              Explore free image, PDF, text, developer, designer, and local AI
+              tools for everyday work. Process supported content in your
+              browser.
             </p>
             <div className="mt-8">
               <HomeSearch />
@@ -415,6 +442,70 @@ export default function Home() {
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      <section
+        className="border-y border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/40"
+        aria-labelledby="create-build-design-heading"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-violet-600 dark:text-violet-400">
+              New ways to work
+            </p>
+            <h2
+              id="create-build-design-heading"
+              className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white"
+            >
+              Design, build and create on your device
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+              Browse hands-on design utilities, run selected open models
+              locally, or find a practical developer tool.
+            </p>
+          </div>
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                name: "Designer Tools",
+                description:
+                  "Build palettes, inspect SVGs, create CSS effects and prepare image assets.",
+                href: "/tools/designer",
+                icon: "designer",
+              },
+              {
+                name: "AI Tools",
+                description:
+                  "Use browser-based models for text, code and limited English–French translation.",
+                href: "/tools/ai",
+                icon: "ai",
+              },
+              {
+                name: "Developer Tools",
+                description:
+                  "Format data, encode values and inspect code-related formats.",
+                href: "/tools/developer",
+                icon: "code",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-violet-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:hover:border-violet-900"
+              >
+                <span className="grid size-10 place-items-center rounded-xl bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300">
+                  <CategoryIcon name={item.icon} />
+                </span>
+                <h3 className="mt-4 font-semibold text-slate-900 dark:text-white">
+                  {item.name}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+                  {item.description}
+                </p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

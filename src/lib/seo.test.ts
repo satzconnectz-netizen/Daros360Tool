@@ -6,6 +6,7 @@ import robots from "@/app/robots";
 import { categories } from "@/config/categories";
 import { tools } from "@/config/tools";
 import { absoluteUrl, createPageMetadata } from "./seo";
+import { getSeoAuditReport } from "./seo-audit";
 
 describe("SEO metadata and crawl configuration", () => {
   it("creates page-specific canonical, Open Graph, and Twitter metadata", () => {
@@ -68,22 +69,42 @@ describe("SEO metadata and crawl configuration", () => {
           alt: "Daros 360 Tools — Every Tool. One Destination.",
         },
       ]);
+      if (tool.isIndexable === false) {
+        expect(metadata.robots).toMatchObject({ index: false, follow: true });
+      }
     }
   });
 
-  it("lists unique canonical pages in the sitemap and publishes it in robots", () => {
+  it("lists only indexable canonical pages and publishes sitemap in robots", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).toContain(absoluteUrl("/"));
     expect(urls).toContain(absoluteUrl("/tools"));
-    for (const tool of tools.filter((item) => item.isActive)) {
+    for (const tool of tools.filter(
+      (item) => item.isActive && item.isIndexable !== false,
+    )) {
       const category = categories.find((item) => item.id === tool.category);
       if (!category) throw new Error(`Missing category for ${tool.slug}`);
       expect(urls).toContain(
         absoluteUrl(`/tools/${category.slug}/${tool.slug}`),
       );
     }
+    expect(urls).not.toContain(absoluteUrl("/tools/ai/image-generator"));
+    expect(urls).toContain(absoluteUrl("/seo-documentation"));
+    expect(urls).not.toContain(absoluteUrl("/seo-dashboard"));
     expect(robots().sitemap).toBe(absoluteUrl("/sitemap.xml"));
+  });
+
+  it("reports registry checks without claiming external search performance", () => {
+    const report = getSeoAuditReport();
+    expect(report.technicalChecks.totalActiveToolPages).toBe(
+      tools.filter((tool) => tool.isActive).length,
+    );
+    expect(report.technicalChecks.sitemapPageCount).toBe(sitemap().length);
+    expect(report.searchPerformance.status).toContain("No Search Console");
+    expect(
+      report.toolPages.find((tool) => tool.id === "ai-image-generator"),
+    ).toMatchObject({ indexable: false, structuredData: false });
   });
 });

@@ -67,7 +67,7 @@ function ToolHeading({
 
 export function ProductivityTool({ slug }: { slug: string }) {
   const [feedback, setFeedback] = useState("");
-  const [qrText, setQrText] = useState("https://daros360tools.ai");
+  const [qrText, setQrText] = useState("https://daros360tools.com");
   const [qrImage, setQrImage] = useState("");
   const [qrError, setQrError] = useState("");
   const [barcodeText, setBarcodeText] = useState("DAROS-360-TOOLS-2026");

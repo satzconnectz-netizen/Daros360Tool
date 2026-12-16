@@ -32,7 +32,7 @@ export function Header() {
           </span>
         </Link>
         <nav
-          className="ml-8 hidden items-center gap-7 text-[13px] font-medium text-slate-600 lg:flex dark:text-slate-300"
+          className="ml-4 hidden items-center gap-4 text-[11px] font-medium text-slate-600 xl:flex dark:text-slate-300"
           aria-label="Main navigation"
         >
           <Link href="/tools" className="transition-colors hover:text-blue-600">
@@ -55,6 +55,30 @@ export function Header() {
             className="transition-colors hover:text-blue-600"
           >
             Developer
+          </Link>
+          <Link
+            href="/tools/designer"
+            className="transition-colors hover:text-blue-600"
+          >
+            Designer
+          </Link>
+          <Link
+            href="/tools/ai"
+            className="transition-colors hover:text-blue-600"
+          >
+            AI Tools
+          </Link>
+          <Link
+            href="/tools/calculators"
+            className="transition-colors hover:text-blue-600"
+          >
+            Calculators
+          </Link>
+          <Link
+            href="/tools/productivity"
+            className="transition-colors hover:text-blue-600"
+          >
+            Productivity
           </Link>
           <Link href="/about" className="transition-colors hover:text-blue-600">
             About
@@ -99,7 +123,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((open) => !open)}
-            className="grid size-10 place-items-center rounded-xl border border-slate-200 text-slate-700 lg:hidden dark:border-slate-700 dark:text-slate-200"
+            className="grid size-10 place-items-center rounded-xl border border-slate-200 text-slate-700 xl:hidden dark:border-slate-700 dark:text-slate-200"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
@@ -133,7 +157,7 @@ export function Header() {
       {mobileOpen && (
         <nav
           id="mobile-navigation"
-          className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-slate-800 dark:bg-slate-950"
+          className="border-t border-slate-200 bg-white px-4 py-3 xl:hidden dark:border-slate-800 dark:bg-slate-950"
           aria-label="Mobile navigation"
         >
           {[
@@ -142,6 +166,10 @@ export function Header() {
             ["PDF Tools", "/tools/pdf"],
             ["Text Tools", "/tools/text"],
             ["Developer Tools", "/tools/developer"],
+            ["Designer Tools", "/tools/designer"],
+            ["AI Tools", "/tools/ai"],
+            ["Calculator Tools", "/tools/calculators"],
+            ["Productivity Tools", "/tools/productivity"],
             ["About Daros 360 Tools", "/about"],
           ].map(([label, href]) => (
             <Link

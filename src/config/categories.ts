@@ -1,5 +1,12 @@
 export type ToolCategoryId =
-  "image" | "pdf" | "text" | "developer" | "calculators" | "productivity";
+  | "image"
+  | "pdf"
+  | "text"
+  | "developer"
+  | "calculators"
+  | "productivity"
+  | "designer"
+  | "ai";
 
 export type ToolCategory = {
   id: ToolCategoryId;
@@ -53,6 +60,22 @@ export const categories: ToolCategory[] = [
     slug: "productivity",
     description: "Generate codes and useful values for everyday work.",
     accent: "from-violet-600 to-blue-600",
+  },
+  {
+    id: "designer",
+    name: "Designer Tools",
+    slug: "designer",
+    description:
+      "Create color palettes, CSS effects, icons, and image assets in your browser.",
+    accent: "from-fuchsia-600 to-violet-600",
+  },
+  {
+    id: "ai",
+    name: "AI Tools",
+    slug: "ai",
+    description:
+      "Explore local AI writing, coding, translation, and image utilities with clear model and device requirements.",
+    accent: "from-cyan-600 to-blue-600",
   },
 ];
 

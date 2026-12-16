@@ -1,4 +1,5 @@
 import type { ToolCategoryId } from "./categories";
+import { extendedTools } from "./extended-tools";
 
 export type ToolDefinition = {
   id: string;
@@ -13,9 +14,10 @@ export type ToolDefinition = {
   relatedTools: string[];
   isActive: boolean;
   isPopular: boolean;
+  isIndexable?: boolean;
 };
 
-export const tools: ToolDefinition[] = [
+const existingTools: ToolDefinition[] = [
   {
     id: "image-compressor",
     name: "Image Compressor",
@@ -831,6 +833,8 @@ export const tools: ToolDefinition[] = [
   },
 ];
 
+export const tools: ToolDefinition[] = [...existingTools, ...extendedTools];
+
 function createRegistry(key: "id" | "slug") {
   const registry = new Map<string, ToolDefinition>();
   for (const tool of tools) {
@@ -845,7 +849,15 @@ function createRegistry(key: "id" | "slug") {
 
 export const toolRegistry: ReadonlyMap<string, ToolDefinition> =
   createRegistry("id");
-const toolSlugRegistry = createRegistry("slug");
+const toolRouteRegistry = new Map(
+  tools.map((tool) => [`${tool.category}/${tool.slug}`, tool]),
+);
+const toolSlugRegistry = new Map<string, ToolDefinition[]>();
+for (const tool of tools) {
+  const entries = toolSlugRegistry.get(tool.slug) ?? [];
+  entries.push(tool);
+  toolSlugRegistry.set(tool.slug, entries);
+}
 
 export const activeTools = tools.filter((tool) => tool.isActive);
 
@@ -854,7 +866,9 @@ export function getToolById(id: string) {
 }
 
 export function getToolBySlug(slug: string, category?: ToolCategoryId) {
-  const tool = toolSlugRegistry.get(slug);
+  const tool = category
+    ? toolRouteRegistry.get(`${category}/${slug}`)
+    : toolSlugRegistry.get(slug)?.[0];
   if (
     !tool?.isActive ||
     (category !== undefined && tool.category !== category)

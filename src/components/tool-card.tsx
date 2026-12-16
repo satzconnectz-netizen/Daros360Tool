@@ -1,16 +1,11 @@
 import Link from "next/link";
+import { getCategoryById } from "@/config/categories";
 import type { ToolDefinition } from "@/config/tools";
 import { FavoriteToggle } from "./favorite-toggle";
 
 export function ToolCard({ tool }: { tool: ToolDefinition }) {
-  const categoryName = {
-    image: "Image",
-    pdf: "PDF",
-    text: "Text",
-    developer: "Developer",
-    calculators: "Calculator",
-    productivity: "Productivity",
-  }[tool.category];
+  const categoryName =
+    getCategoryById(tool.category)?.name.replace(" Tools", "") ?? "Tool";
   return (
     <article className="relative min-w-0">
       <Link

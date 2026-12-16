@@ -77,6 +77,18 @@ export function Footer() {
             </Link>
             <Link
               className="hover:text-violet-700 dark:hover:text-violet-300"
+              href="/tools/designer"
+            >
+              Designer tools
+            </Link>
+            <Link
+              className="hover:text-violet-700 dark:hover:text-violet-300"
+              href="/tools/ai"
+            >
+              AI tools
+            </Link>
+            <Link
+              className="hover:text-violet-700 dark:hover:text-violet-300"
               href="/pricing"
             >
               Pricing
@@ -111,6 +123,18 @@ export function Footer() {
               href="/terms"
             >
               Terms of use
+            </Link>
+            <Link
+              className="hover:text-violet-700 dark:hover:text-violet-300"
+              href="/seo-documentation"
+            >
+              SEO documentation
+            </Link>
+            <Link
+              className="hover:text-violet-700 dark:hover:text-violet-300"
+              href="/seo-dashboard"
+            >
+              SEO dashboard
             </Link>
           </div>
         </div>

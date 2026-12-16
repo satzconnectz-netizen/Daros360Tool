@@ -59,16 +59,34 @@ export default function PrivacyPage() {
       </section>
 
       <section className="mt-8">
+        <h2 className="text-xl font-bold">
+          Optional local AI models and history
+        </h2>
+        <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">
+          If you choose to load a local AI tool, its disclosed model files are
+          downloaded from the linked public model repository and cached in your
+          browser. This download does not include your prompt or uploaded image.
+          Supported AI inference runs in a browser worker on your device. The
+          chat assistant stores its conversation in this browser&apos;s
+          IndexedDB; clear it with the tool&apos;s conversation control. Use the
+          model-cache control on a model page to remove cached model files, or
+          clear Daros 360 Tools site data in your browser. Browser storage may
+          be evicted by the browser or device.
+        </p>
+      </section>
+
+      <section className="mt-8">
         <h2 className="text-xl font-bold">Technical and hosting information</h2>
         <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">
           When you request a page, the hosting or content-delivery provider
           serving Daros 360 Tools may process technical connection information
           such as an IP address, browser details, requested URL, and request
           time to deliver and protect the site. Any provider-side logs and their
-          retention are governed by the hosting provider&apos;s practices. Daros
-          360 Tools uses Google Analytics 4 to measure page views. It receives
-          page paths without query-string values, page titles, and browser or
-          device information. Tool inputs and uploaded files are not included in
+          retention are governed by the hosting provider&apos;s practices.
+          Google Analytics 4 loads only if you allow optional analytics in
+          Cookie settings. If allowed, it measures page views and receives page
+          paths without query-string values, page titles, and browser or device
+          information. Tool inputs and uploaded files are not included in
           analytics events. Google processes analytics information under its own
           privacy policy.
         </p>

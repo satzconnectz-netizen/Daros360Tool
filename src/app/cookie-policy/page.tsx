@@ -29,15 +29,19 @@ export default function CookiePage() {
           Cookies are small values a site can store in your browser and send
           with later requests. Daros 360 Tools currently uses browser local
           storage, rather than cookies, for non-sensitive preferences: theme,
-          favorites, and recently used tools. These values stay in the browser
-          profile on your device and are not required to process tool inputs.
+          favorites, recently used tools, and your analytics-consent choice.
+          These values stay in the browser profile on your device and are not
+          required to process tool inputs. Optional AI chat history is stored in
+          IndexedDB and downloaded model files use browser cache storage.
         </p>
       </section>
 
       <section className="mt-8">
         <h2 className="text-xl font-bold">Current third-party technologies</h2>
         <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">
-          Daros 360 Tools uses Google Analytics 4 to measure page usage. Google
+          Google Analytics 4 is loaded only after you allow optional analytics
+          in the site&apos;s cookie settings. If you reject or have not chosen,
+          the Google Analytics script is not loaded. When allowed, Google
           Analytics may use cookies or similar technologies and receive page
           paths, page titles, and browser or device information. Page views send
           the path without query-string values; tool inputs and files are not
@@ -52,11 +56,12 @@ export default function CookiePage() {
       <section className="mt-8">
         <h2 className="text-xl font-bold">Managing your choices</h2>
         <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">
-          You can clear or restrict local storage and cookies through your
-          browser&apos;s site settings. Clearing local storage removes saved
-          Daros 360 Tools preferences. Browser settings for third-party cookies
-          or advertising controls are provided by your browser or the relevant
-          third-party service.
+          Use the Cookie settings control on any page to change your analytics
+          choice. You can also clear or restrict local storage, IndexedDB, Cache
+          Storage, and cookies through your browser&apos;s site settings.
+          Clearing local storage removes saved preferences and the consent
+          choice. Browser settings for third-party cookies or advertising
+          controls are provided by your browser or the relevant service.
         </p>
       </section>
 

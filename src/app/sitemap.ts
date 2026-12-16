@@ -2,20 +2,11 @@ import type { MetadataRoute } from "next";
 import { categories } from "@/config/categories";
 import { tools } from "@/config/tools";
 import { absoluteUrl } from "@/lib/seo";
+import { sitemapStaticPaths } from "@/lib/seo-audit";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = [
-    "/",
-    "/tools",
-    "/pricing",
-    "/about",
-    "/contact",
-    "/privacy-policy",
-    "/terms",
-    "/cookie-policy",
-  ];
   return [
-    ...pages.map((path) => ({
+    ...sitemapStaticPaths.map((path) => ({
       url: absoluteUrl(path),
       changeFrequency: "weekly" as const,
       priority: path === "/" ? 1 : 0.7,
@@ -31,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
     ...tools.flatMap((tool) => {
       const category = categories.find((item) => item.id === tool.category);
-      return tool.isActive && category
+      return tool.isActive && category && tool.isIndexable !== false
         ? [
             {
               url: absoluteUrl(`/tools/${category.slug}/${tool.slug}`),

@@ -7,7 +7,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { GoogleAnalyticsPageTracker } from "@/components/google-analytics-page-tracker";
 import { SiteStructuredData } from "@/components/seo-structured-data";
-import { siteName, siteUrl } from "@/lib/seo";
+import { siteName, siteUrl, socialImage } from "@/lib/seo";
 
 const googleAnalyticsId = "G-FJW83YS86M";
 
@@ -58,12 +58,14 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName,
     type: "website",
+    images: [socialImage],
   },
   twitter: {
     card: "summary",
     title: "All Your Essential Tools in One Place",
     description:
       "Discover free online tools to compress images, manage PDFs, format text, convert files and simplify everyday tasks.",
+    images: [socialImage.url],
   },
 };
 

@@ -20,10 +20,19 @@ describe("SEO metadata and crawl configuration", () => {
       title: "Image tools",
       description: "Compress and convert images in your browser.",
       url: absoluteUrl("/tools/image"),
+      images: [
+        {
+          url: "/branding/daros-360-logo.png",
+          width: 1045,
+          height: 426,
+          alt: "Daros 360 Tools — Every Tool. One Destination.",
+        },
+      ],
     });
     expect(metadata.twitter).toMatchObject({
       card: "summary",
       title: "Image tools",
+      images: ["/branding/daros-360-logo.png"],
     });
   });
 
@@ -51,6 +60,14 @@ describe("SEO metadata and crawl configuration", () => {
       expect(metadata.openGraph?.url).toBe(
         absoluteUrl(`/tools/${category.slug}/${tool.slug}`),
       );
+      expect(metadata.openGraph?.images).toEqual([
+        {
+          url: "/branding/daros-360-logo.png",
+          width: 1045,
+          height: 426,
+          alt: "Daros 360 Tools — Every Tool. One Destination.",
+        },
+      ]);
     }
   });
 

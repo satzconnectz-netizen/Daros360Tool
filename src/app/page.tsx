@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HomeSearch } from "@/components/home-search";
 import { PersonalTools } from "@/components/personal-tools";
 import { ToolCard } from "@/components/tool-card";
-import { categories } from "@/config/categories";
+import { getPrimaryCategories, getToolCategoryIds } from "@/config/categories";
 import { tools } from "@/config/tools";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -401,10 +401,11 @@ export default function Home() {
           linkText="Browse all tools"
         />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category) => {
+          {getPrimaryCategories().map((category) => {
             const visual = categoryVisuals[category.id];
+            const categoryIds = getToolCategoryIds(category.id);
             const count = tools.filter(
-              (tool) => tool.category === category.id && tool.isActive,
+              (tool) => categoryIds.includes(tool.category) && tool.isActive,
             ).length;
             return (
               <Link

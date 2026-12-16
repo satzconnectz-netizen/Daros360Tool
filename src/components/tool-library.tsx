@@ -1,7 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { categories, type ToolCategoryId } from "@/config/categories";
+import {
+  categories,
+  getPrimaryCategories,
+  getToolCategoryIds,
+  type ToolCategoryId,
+} from "@/config/categories";
 import { activeTools, toolRegistry, type ToolDefinition } from "@/config/tools";
 import {
   clearRecentlyUsed,
@@ -33,7 +39,10 @@ export function ToolLibrary({
         .map((id) => toolRegistry.get(id))
         .filter((tool): tool is ToolDefinition => tool?.isActive === true);
     } else if (filter !== "all") {
-      candidates = activeTools.filter((tool) => tool.category === filter);
+      const categoryIds = getToolCategoryIds(filter);
+      candidates = activeTools.filter((tool) =>
+        categoryIds.includes(tool.category),
+      );
     }
 
     const matches = searchTools(query, candidates);
@@ -46,12 +55,32 @@ export function ToolLibrary({
     );
   }, [favorites, filter, query, recentlyUsed, sort]);
 
-  const filterOptions: { id: ToolFilter; label: string; count?: number }[] = [
-    { id: "all", label: "All tools", count: activeTools.length },
-    ...categories.map((category) => ({
+  const primaryCategories = getPrimaryCategories();
+  const nestedCategory = categories.find(({ id }) => id === initialCategory);
+  const visibleCategories =
+    nestedCategory &&
+    !primaryCategories.some(({ id }) => id === initialCategory)
+      ? [...primaryCategories, nestedCategory]
+      : primaryCategories;
+  const filterOptions: {
+    id: ToolFilter;
+    label: string;
+    count?: number;
+    href?: string;
+  }[] = [
+    {
+      id: "all",
+      label: "All tools",
+      count: activeTools.length,
+      href: "/tools",
+    },
+    ...visibleCategories.map((category) => ({
       id: category.id,
       label: category.name,
-      count: activeTools.filter((tool) => tool.category === category.id).length,
+      count: activeTools.filter((tool) =>
+        getToolCategoryIds(category.id).includes(tool.category),
+      ).length,
+      href: `/tools/${category.slug}`,
     })),
     { id: "favorites", label: "Favorites", count: favorites.length },
     {
@@ -102,34 +131,53 @@ export function ToolLibrary({
       </div>
 
       <div
-        className="mt-5 flex gap-2 overflow-x-auto pb-2"
+        className="mt-5 flex w-full flex-wrap justify-start gap-3 overflow-visible pb-2"
         role="group"
         aria-label="Filter tools by category or preference"
       >
-        {filterOptions.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            aria-pressed={filter === option.id}
-            onClick={() => setFilter(option.id)}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
-              filter === option.id
-                ? "border-blue-600 bg-blue-600 text-white"
-                : "border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-violet-300"
-            }`}
-          >
-            {option.label}
-            {option.count !== undefined && (
-              <span
-                className={`text-[10px] ${
-                  filter === option.id ? "text-violet-100" : "text-slate-400"
-                }`}
-              >
-                {option.count}
-              </span>
-            )}
-          </button>
-        ))}
+        {filterOptions.map((option) => {
+          const className = `inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
+            filter === option.id
+              ? "border-blue-600 bg-blue-600 text-white"
+              : "border-slate-200 bg-white text-slate-600 hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-violet-300"
+          }`;
+          const contents = (
+            <>
+              {option.label}
+              {option.count !== undefined && (
+                <span
+                  className={`text-[10px] ${
+                    filter === option.id ? "text-violet-100" : "text-slate-400"
+                  }`}
+                >
+                  {option.count}
+                </span>
+              )}
+            </>
+          );
+
+          return option.href ? (
+            <Link
+              key={option.id}
+              href={option.href}
+              aria-current={filter === option.id ? "page" : undefined}
+              onClick={() => setFilter(option.id)}
+              className={className}
+            >
+              {contents}
+            </Link>
+          ) : (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={filter === option.id}
+              onClick={() => setFilter(option.id)}
+              className={className}
+            >
+              {contents}
+            </button>
+          );
+        })}
       </div>
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-3">

@@ -162,8 +162,7 @@ export function Header() {
         >
           {[
             ["All Tools", "/tools"],
-            ["Image Tools", "/tools/image"],
-            ["PDF Tools", "/tools/pdf"],
+            ["Image & PDF", "/tools/image"],
             ["Text Tools", "/tools/text"],
             ["Developer Tools", "/tools/developer"],
             ["Designer Tools", "/tools/designer"],

@@ -15,6 +15,7 @@ export function searchTools(
       tool.description,
       tool.category,
       category?.name,
+      ...(category?.searchTerms ?? []),
       ...tool.keywords,
     ]
       .filter(Boolean)

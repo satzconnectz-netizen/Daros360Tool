@@ -14,15 +14,20 @@ export type ToolCategory = {
   slug: string;
   description: string;
   accent: string;
+  includesCategories?: readonly ToolCategoryId[];
+  searchTerms?: readonly string[];
 };
 
 export const categories: ToolCategory[] = [
   {
     id: "image",
-    name: "Image Tools",
+    name: "Image & PDF",
     slug: "image",
-    description: "Compress, resize, convert and edit images locally.",
+    description:
+      "Edit images and organize PDF documents directly in your browser.",
     accent: "from-blue-600 to-violet-600",
+    includesCategories: ["pdf"],
+    searchTerms: ["Image Tools", "PDF Tools"],
   },
   {
     id: "pdf",
@@ -89,4 +94,18 @@ export function getCategoryById(id: string) {
 
 export function getCategoryBySlug(slug: string) {
   return categories.find((category) => category.slug === slug);
+}
+
+export function getPrimaryCategories() {
+  const includedCategories = new Set(
+    categories.flatMap((category) => category.includesCategories ?? []),
+  );
+  return categories.filter((category) => !includedCategories.has(category.id));
+}
+
+export function getToolCategoryIds(id: ToolCategoryId) {
+  const category = getCategoryById(id);
+  return category
+    ? [category.id, ...(category.includesCategories ?? [])]
+    : [id];
 }

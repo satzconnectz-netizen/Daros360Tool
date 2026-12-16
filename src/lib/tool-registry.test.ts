@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { categories, getCategoryBySlug } from "@/config/categories";
+import {
+  categories,
+  getCategoryBySlug,
+  getPrimaryCategories,
+  getToolCategoryIds,
+} from "@/config/categories";
 import {
   activeTools,
   getToolById,
@@ -34,6 +39,24 @@ describe("static tool registry", () => {
       );
     }
     expect(getToolBySlug("missing-tool")).toBeUndefined();
+  });
+
+  it("groups image and PDF tools without duplicating category definitions", () => {
+    expect(getPrimaryCategories().map((category) => category.name)).toEqual([
+      "Image & PDF",
+      "Text Tools",
+      "Developer Tools",
+      "Calculators",
+      "Productivity Tools",
+      "Designer Tools",
+      "AI Tools",
+    ]);
+    expect(getToolCategoryIds("image")).toEqual(["image", "pdf"]);
+    expect(
+      activeTools.filter((tool) =>
+        getToolCategoryIds("image").includes(tool.category),
+      ),
+    ).toHaveLength(18);
   });
 
   it("registers all ten image tools as active utilities", () => {

@@ -52,7 +52,7 @@ export default async function CategoryPage({
       <p className="mt-3 text-slate-600 dark:text-slate-300">
         {item.description}
       </p>
-      <ToolLibrary initialCategory={item.id} />
+      <ToolLibrary key={item.id} initialCategory={item.id} />
     </main>
   );
 }

@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { generateMetadata as generateCategoryMetadata } from "@/app/tools/[category]/page";
-import { generateMetadata as generateToolMetadata } from "@/app/tools/[category]/[slug]/page";
+import { metadata as jsonTokenDebuggerMetadata } from "@/app/developer-tools/json-token-debugger/page";
+import {
+  generateMetadata as generateToolMetadata,
+  generateStaticParams as generateToolStaticParams,
+} from "@/app/tools/[category]/[slug]/page";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { categories } from "@/config/categories";
-import { tools } from "@/config/tools";
+import { getToolPath, tools } from "@/config/tools";
 import { absoluteUrl, createPageMetadata } from "./seo";
 import { getSeoAuditReport } from "./seo-audit";
 
@@ -51,17 +55,16 @@ describe("SEO metadata and crawl configuration", () => {
     for (const tool of tools.filter((item) => item.isActive)) {
       const category = categories.find((item) => item.id === tool.category);
       if (!category) throw new Error(`Missing category for ${tool.slug}`);
+      if (tool.routePath) continue;
       const metadata = await generateToolMetadata({
         params: Promise.resolve({ category: category.slug, slug: tool.slug }),
       });
       expect(metadata.title).toBe(tool.seoTitle);
       expect(metadata.description).toBe(tool.seoDescription);
       expect(metadata.alternates?.canonical).toBe(
-        absoluteUrl(`/tools/${category.slug}/${tool.slug}`),
+        absoluteUrl(getToolPath(tool)),
       );
-      expect(metadata.openGraph?.url).toBe(
-        absoluteUrl(`/tools/${category.slug}/${tool.slug}`),
-      );
+      expect(metadata.openGraph?.url).toBe(absoluteUrl(getToolPath(tool)));
       expect(metadata.openGraph?.images).toEqual([
         {
           url: "/branding/daros-360-logo.png",
@@ -76,6 +79,14 @@ describe("SEO metadata and crawl configuration", () => {
         expect(metadata.robots).toMatchObject({ index: true, follow: true });
       }
     }
+
+    expect(jsonTokenDebuggerMetadata.title).toEqual({
+      absolute:
+        "JSON Token Debugger – Base64 Encoder & Decoder | Daros 360 Tools",
+    });
+    expect(jsonTokenDebuggerMetadata.alternates?.canonical).toBe(
+      absoluteUrl("/developer-tools/json-token-debugger"),
+    );
   });
 
   it("lists only indexable canonical pages and publishes sitemap in robots", () => {
@@ -89,14 +100,19 @@ describe("SEO metadata and crawl configuration", () => {
     )) {
       const category = categories.find((item) => item.id === tool.category);
       if (!category) throw new Error(`Missing category for ${tool.slug}`);
-      expect(urls).toContain(
-        absoluteUrl(`/tools/${category.slug}/${tool.slug}`),
-      );
+      expect(urls).toContain(absoluteUrl(getToolPath(tool)));
     }
     expect(urls).not.toContain(absoluteUrl("/tools/ai/image-generator"));
     expect(urls).toContain(absoluteUrl("/seo-documentation"));
     expect(urls).not.toContain(absoluteUrl("/seo-dashboard"));
     expect(robots().sitemap).toBe(absoluteUrl("/sitemap.xml"));
+  });
+
+  it("does not prerender a duplicate category URL for tools with a custom route", () => {
+    expect(generateToolStaticParams()).not.toContainEqual({
+      category: "developer",
+      slug: "json-token-debugger",
+    });
   });
 
   it("reports registry checks without claiming external search performance", () => {

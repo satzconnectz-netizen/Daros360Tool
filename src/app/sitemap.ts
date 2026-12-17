@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { categories } from "@/config/categories";
-import { tools } from "@/config/tools";
+import { getToolPath, tools } from "@/config/tools";
 import { absoluteUrl } from "@/lib/seo";
 import { sitemapStaticPaths } from "@/lib/seo-audit";
 
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return tool.isActive && category && tool.isIndexable !== false
         ? [
             {
-              url: absoluteUrl(`/tools/${category.slug}/${tool.slug}`),
+              url: absoluteUrl(getToolPath(tool)),
               changeFrequency: "weekly" as const,
               priority: 0.8,
             },

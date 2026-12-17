@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getCategoryById } from "@/config/categories";
-import type { ToolDefinition } from "@/config/tools";
+import { getToolPath, type ToolDefinition } from "@/config/tools";
 import { FavoriteToggle } from "./favorite-toggle";
 
 export function ToolCard({ tool }: { tool: ToolDefinition }) {
@@ -9,7 +9,7 @@ export function ToolCard({ tool }: { tool: ToolDefinition }) {
   return (
     <article className="relative min-w-0">
       <Link
-        href={`/tools/${tool.category}/${tool.slug}`}
+        href={getToolPath(tool)}
         className="group flex min-h-48 flex-col rounded-2xl border border-slate-200/90 bg-white p-5 pr-16 shadow-[0_2px_8px_-6px_rgba(15,23,42,0.18)] transition duration-200 hover:-translate-y-1 hover:border-violet-200 hover:shadow-[0_18px_40px_-24px_rgba(55,44,114,0.35)] focus-visible:outline-violet-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-violet-900"
       >
         <span className="grid size-11 place-items-center rounded-xl bg-violet-50 text-lg text-violet-700 transition group-hover:bg-violet-600 group-hover:text-white dark:bg-violet-950 dark:text-violet-300">

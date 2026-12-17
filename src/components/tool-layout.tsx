@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ToolDefinition } from "@/config/tools";
-import { getToolById } from "@/config/tools";
+import { getToolById, getToolPath } from "@/config/tools";
 import { categories } from "@/config/categories";
 import {
   StructuredBreadcrumbs,
@@ -98,6 +98,16 @@ const toolGuides: Record<
 const toolSpecificGuides: Partial<
   Record<string, { steps: string[]; faqQuestion: string; faqAnswer: string }>
 > = {
+  "json-token-debugger": {
+    steps: [
+      "Choose Auto-detect, JSON, or Base64 and paste your input into the editor.",
+      "Encode or decode JSON/Base64, or validate, pretty-print, or minify JSON.",
+      "Copy the result, swap the input and output, or clear both panels.",
+    ],
+    faqQuestion: "Is my JSON or token sent to a server?",
+    faqAnswer:
+      "No. Encoding, decoding, and JSON validation use browser-native APIs and run locally on your device.",
+  },
   "designer-color-picker": {
     steps: [
       "Choose a color with the picker or enter a 3- or 6-digit HEX value.",
@@ -425,7 +435,7 @@ export function ToolLayout({
           },
           {
             label: tool.name,
-            href: `/tools/${category?.slug ?? tool.category}/${tool.slug}`,
+            href: getToolPath(tool),
           },
         ]}
       />
@@ -455,13 +465,10 @@ export function ToolLayout({
           </h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {relatedTools.map((related) => {
-              const relatedCategory = categories.find(
-                (item) => item.id === related.category,
-              );
               return (
                 <li key={related.id}>
                   <Link
-                    href={`/tools/${relatedCategory?.slug ?? related.category}/${related.slug}`}
+                    href={getToolPath(related)}
                     className="block rounded-xl border border-slate-200 p-4 transition hover:border-violet-300 hover:bg-violet-50/50 dark:border-slate-700 dark:hover:border-violet-800 dark:hover:bg-violet-950/30"
                   >
                     <span className="font-semibold text-slate-900 dark:text-white">

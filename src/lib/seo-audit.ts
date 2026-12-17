@@ -1,5 +1,5 @@
 import { categories } from "@/config/categories";
-import { activeTools, type ToolDefinition } from "@/config/tools";
+import { activeTools, getToolPath, type ToolDefinition } from "@/config/tools";
 import { absoluteUrl, socialImage, siteUrl } from "@/lib/seo";
 
 export const sitemapStaticPaths = [
@@ -28,9 +28,10 @@ export type ToolSeoAudit = {
 };
 
 function routeForTool(tool: ToolDefinition) {
-  const category = categories.find((item) => item.id === tool.category);
-  if (!category) throw new Error(`Unknown category for SEO audit: ${tool.id}`);
-  return `/tools/${category.slug}/${tool.slug}`;
+  if (!categories.some((item) => item.id === tool.category)) {
+    throw new Error(`Unknown category for SEO audit: ${tool.id}`);
+  }
+  return getToolPath(tool);
 }
 
 function duplicateCount(values: string[]) {

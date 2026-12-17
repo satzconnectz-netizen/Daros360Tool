@@ -6,6 +6,9 @@ describe("tool search", () => {
     expect(searchTools("word counter").map((tool) => tool.id)).toContain(
       "word-counter",
     );
+    expect(searchTools("json token debugger").map((tool) => tool.id)).toContain(
+      "json-token-debugger",
+    );
     expect(searchTools("browser").length).toBeGreaterThan(0);
     expect(searchTools("developer").length).toBeGreaterThan(0);
     expect(searchTools("image tools").length).toBeGreaterThan(0);

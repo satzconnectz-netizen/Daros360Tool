@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { categories } from "@/config/categories";
-import type { ToolDefinition } from "@/config/tools";
+import { getToolPath, type ToolDefinition } from "@/config/tools";
 import { absoluteUrl, siteName, siteUrl } from "@/lib/seo";
 
 type BreadcrumbItem = {
@@ -114,7 +113,6 @@ export function CollectionStructuredData({
 
 export function ToolStructuredData({ tool }: { tool: ToolDefinition }) {
   if (tool.isIndexable === false) return null;
-  const category = categories.find((item) => item.id === tool.category);
   return (
     <JsonLd
       data={{
@@ -122,9 +120,7 @@ export function ToolStructuredData({ tool }: { tool: ToolDefinition }) {
         "@type": "SoftwareApplication",
         name: tool.name,
         description: tool.seoDescription,
-        url: absoluteUrl(
-          `/tools/${category?.slug ?? tool.category}/${tool.slug}`,
-        ),
+        url: absoluteUrl(getToolPath(tool)),
         applicationCategory: "UtilitiesApplication",
         operatingSystem: "Any",
         isAccessibleForFree: true,

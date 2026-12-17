@@ -1,4 +1,4 @@
-import type { ToolCategoryId } from "./categories";
+import { categories, type ToolCategoryId } from "./categories";
 import { extendedTools } from "./extended-tools";
 
 export type ToolDefinition = {
@@ -15,6 +15,7 @@ export type ToolDefinition = {
   isActive: boolean;
   isPopular: boolean;
   isIndexable?: boolean;
+  routePath?: string;
 };
 
 const existingTools: ToolDefinition[] = [
@@ -447,6 +448,32 @@ const existingTools: ToolDefinition[] = [
     isPopular: false,
   },
   {
+    id: "json-token-debugger",
+    name: "JSON Token Debugger (Encoder / Decoder)",
+    slug: "json-token-debugger",
+    category: "developer",
+    description:
+      "Validate, format, minify, and encode or decode JSON and Base64 locally.",
+    icon: "braces",
+    seoTitle:
+      "JSON Token Debugger – Base64 Encoder & Decoder | Daros 360 Tools",
+    seoDescription:
+      "Validate, pretty-print, minify, and encode JSON to Base64 or decode Base64 to JSON. Unicode and emoji supported; processing stays in your browser.",
+    keywords: [
+      "json token debugger",
+      "json base64 encoder",
+      "json base64 decoder",
+      "base64 to json",
+      "json validator",
+      "json formatter",
+      "json minifier",
+    ],
+    relatedTools: ["json-formatter", "json-validator", "base64-encoder"],
+    isActive: true,
+    isPopular: false,
+    routePath: "/developer-tools/json-token-debugger",
+  },
+  {
     id: "base64-encoder",
     name: "Base64 Encoder",
     slug: "base64-encoder",
@@ -863,6 +890,13 @@ export const activeTools = tools.filter((tool) => tool.isActive);
 
 export function getToolById(id: string) {
   return toolRegistry.get(id);
+}
+
+export function getToolPath(tool: ToolDefinition) {
+  if (tool.routePath) return tool.routePath;
+  const category = categories.find((item) => item.id === tool.category);
+  if (!category) throw new Error(`Unknown category for tool: ${tool.id}`);
+  return `/tools/${category.slug}/${tool.slug}`;
 }
 
 export function getToolBySlug(slug: string, category?: ToolCategoryId) {

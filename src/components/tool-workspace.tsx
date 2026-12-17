@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useState, type ReactNode } from "react";
 import { MarkdownPreview } from "@/components/markdown-preview";
 import { Logo } from "@/components/logo";
+import { JsonTokenDebugger } from "@/components/json-token-debugger";
 import type { ToolDefinition } from "@/config/tools";
 import {
   calculateAge,
@@ -1277,6 +1278,7 @@ function formatCount(value: number, unit: string) {
 }
 
 export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
+  if (tool.slug === "json-token-debugger") return <JsonTokenDebugger />;
   if (tool.category === "designer")
     return <DesignerTool key={tool.slug} slug={tool.slug} />;
   if (tool.category === "ai")

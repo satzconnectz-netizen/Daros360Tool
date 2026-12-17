@@ -118,7 +118,7 @@ describe("static tool registry", () => {
     );
   });
 
-  it("registers all twelve developer tools as active utilities", () => {
+  it("registers all thirteen developer tools as active utilities", () => {
     expect(
       getToolsByCategory("developer")
         .map((tool) => tool.slug)
@@ -130,6 +130,7 @@ describe("static tool registry", () => {
         "color-converter",
         "html-formatter",
         "json-formatter",
+        "json-token-debugger",
         "json-validator",
         "markdown-previewer",
         "timestamp-converter",
@@ -146,6 +147,16 @@ describe("static tool registry", () => {
     expect(tool?.name).toBe("JSON Viewer & Formatter");
     expect(tool?.seoTitle).toContain("JSON Viewer & Formatter");
     expect(tool?.keywords).toContain("jsonpath explorer");
+  });
+
+  it("uses the requested JSON Token Debugger URL throughout the tool registry", () => {
+    const tool = getToolBySlug("json-token-debugger", "developer");
+    expect(tool).toMatchObject({
+      name: "JSON Token Debugger (Encoder / Decoder)",
+      routePath: "/developer-tools/json-token-debugger",
+      seoTitle:
+        "JSON Token Debugger – Base64 Encoder & Decoder | Daros 360 Tools",
+    });
   });
 
   it("registers all eight calculator tools as active utilities", () => {

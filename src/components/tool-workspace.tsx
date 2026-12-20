@@ -108,6 +108,13 @@ const AiTool = dynamic(
   () => import("@/components/ai-tools").then((module) => module.AiTool),
   { loading: () => <ToolLoading label="local AI" /> },
 );
+const PromptGraphicGenerator = dynamic(
+  () =>
+    import("@/components/prompt-graphic-generator").then(
+      (module) => module.PromptGraphicGenerator,
+    ),
+  { loading: () => <ToolLoading label="graphic" /> },
+);
 
 async function copyText(value: string) {
   await navigator.clipboard.writeText(value);
@@ -1279,6 +1286,7 @@ function formatCount(value: number, unit: string) {
 
 export function ToolWorkspace({ tool }: { tool: ToolDefinition }) {
   if (tool.slug === "json-token-debugger") return <JsonTokenDebugger />;
+  if (tool.slug === "image-generator") return <PromptGraphicGenerator />;
   if (tool.category === "designer")
     return <DesignerTool key={tool.slug} slug={tool.slug} />;
   if (tool.category === "ai")

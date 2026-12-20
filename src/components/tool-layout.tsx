@@ -381,13 +381,13 @@ const toolSpecificGuides: Partial<
   },
   "ai-image-generator": {
     steps: [
-      "Review the availability notice; this route does not generate images.",
-      "No model is downloaded and no prompt is sent to an external service.",
-      "Use a separate tool only after independently reviewing its privacy and model licensing.",
+      "Enter a short prompt or headline, then choose a graphic category, visual style, and aspect ratio.",
+      "For financial samples, add fictional details and generate; a permanent SAMPLE / DEMO watermark is baked into the PNG.",
+      "Preview and download the locally rendered PNG. This is a template renderer, not an AI model.",
     ],
-    faqQuestion: "Why is image generation disabled?",
+    faqQuestion: "Does this tool use an AI image model?",
     faqAnswer:
-      "A browser-compatible model with a verified suitable license and reliable resource requirements has not been configured. The page intentionally provides no simulated result.",
+      "No. It renders text and geometric template graphics locally in your browser. It does not interpret prompts as AI image content or send them to a service. Financial mockups are fictional and permanently watermarked.",
   },
   "ai-translation-tool": {
     steps: [

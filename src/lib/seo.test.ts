@@ -102,7 +102,7 @@ describe("SEO metadata and crawl configuration", () => {
       if (!category) throw new Error(`Missing category for ${tool.slug}`);
       expect(urls).toContain(absoluteUrl(getToolPath(tool)));
     }
-    expect(urls).not.toContain(absoluteUrl("/tools/ai/image-generator"));
+    expect(urls).toContain(absoluteUrl("/tools/ai/image-generator"));
     expect(urls).toContain(absoluteUrl("/seo-documentation"));
     expect(urls).not.toContain(absoluteUrl("/seo-dashboard"));
     expect(robots().sitemap).toBe(absoluteUrl("/sitemap.xml"));
@@ -124,6 +124,6 @@ describe("SEO metadata and crawl configuration", () => {
     expect(report.searchPerformance.status).toContain("No Search Console");
     expect(
       report.toolPages.find((tool) => tool.id === "ai-image-generator"),
-    ).toMatchObject({ indexable: false, structuredData: false });
+    ).toMatchObject({ indexable: true, structuredData: true });
   });
 });

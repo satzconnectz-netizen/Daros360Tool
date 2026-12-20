@@ -469,20 +469,24 @@ export const extendedTools: ToolDefinition[] = [
   },
   {
     id: "ai-image-generator",
-    name: "AI Image Generator",
+    name: "Prompt-to-Graphic Generator",
     slug: "image-generator",
     category: "ai",
     description:
-      "Unavailable: no verified commercially compatible browser model is currently configured.",
+      "Create prompt-based posters, banners, illustrations, and permanently watermarked fictional payment UI samples with local graphic templates.",
     icon: "image",
-    seoTitle: "AI Image Generator — Local Model Availability",
+    seoTitle: "Prompt-to-Graphic Generator - Local PNG Templates",
     seoDescription:
-      "See why image generation is not enabled: this site does not yet have a verified, commercially compatible open model for local browser inference.",
-    keywords: ["local ai image generation availability"],
-    relatedTools: ["image-background-remover", "designer-image-cropper"],
+      "Render prompt-based posters, banners, and illustrations as PNGs in your browser. Payment-style samples use fictional data and a permanent DEMO watermark.",
+    keywords: [
+      "prompt to graphic generator",
+      "text to poster",
+      "local PNG generator",
+      "sample payment UI",
+    ],
+    relatedTools: ["designer-image-cropper", "image-color-extractor"],
     isActive: true,
     isPopular: false,
-    isIndexable: false,
   },
   {
     id: "ai-translation-tool",
